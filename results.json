@@ -1,0 +1,963 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "runs": [
+    {
+      "run": 1,
+      "method": "zero-shot",
+      "passed": false,
+      "attempts": 1,
+      "tokens": 3952,
+      "cost_usd": 0.0062,
+      "detail": [
+        {
+          "attempt": 1,
+          "tokens_in": 1673,
+          "tokens_out": 2279,
+          "api_retries": 0,
+          "cost": 0.0061994,
+          "seconds": 7.32,
+          "passed": false,
+          "note": "20 mismatches shown; final check with hidden rows failed"
+        }
+      ],
+      "check": {
+        "passed": false,
+        "rows": 5520,
+        "diffs": [
+          {
+            "set": "supplied",
+            "row": 2,
+            "legacy": {
+              "invoice_id": 2,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.51,
+              "discount": 0.0,
+              "total_due": 177.86,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 2,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.5,
+              "discount": 0,
+              "total_due": 177.85,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "supplied",
+            "row": 3,
+            "legacy": {
+              "invoice_id": 3,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 2897.58,
+              "action": "COLLECTIONS"
+            },
+            "new": {
+              "invoice_id": 3,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.0,
+              "total_due": 2897.58,
+              "action": "COLLECTIONS"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 2,
+            "legacy": {
+              "invoice_id": 2,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.51,
+              "discount": 0.0,
+              "total_due": 177.86,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 2,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.5,
+              "discount": 0,
+              "total_due": 177.85,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3,
+            "legacy": {
+              "invoice_id": 3,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 2897.58,
+              "action": "COLLECTIONS"
+            },
+            "new": {
+              "invoice_id": 3,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.0,
+              "total_due": 2897.58,
+              "action": "COLLECTIONS"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 75,
+            "legacy": {
+              "invoice_id": 900457,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.0,
+              "discount": 0.0,
+              "total_due": 2.53,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900457,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2,
+              "discount": 0,
+              "total_due": 2.52,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 94,
+            "legacy": {
+              "invoice_id": 900476,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 3.74,
+              "discount": 0.0,
+              "total_due": 265.19,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900476,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 3.73,
+              "discount": 0,
+              "total_due": 265.19,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 96,
+            "legacy": {
+              "invoice_id": 900478,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 3.77,
+              "discount": 0.0,
+              "total_due": 267.32,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900478,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 3.76,
+              "discount": 0,
+              "total_due": 267.31,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 97,
+            "legacy": {
+              "invoice_id": 900479,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 7.49,
+              "discount": 0.0,
+              "total_due": 531.44,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900479,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 7.48,
+              "discount": 0,
+              "total_due": 531.44,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 99,
+            "legacy": {
+              "invoice_id": 900481,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 7.52,
+              "discount": 0.0,
+              "total_due": 533.57,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900481,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 7.51,
+              "discount": 0,
+              "total_due": 533.57,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 100,
+            "legacy": {
+              "invoice_id": 900482,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 14.99,
+              "discount": 0.0,
+              "total_due": 1063.94,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900482,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 14.98,
+              "discount": 0,
+              "total_due": 1063.93,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 102,
+            "legacy": {
+              "invoice_id": 900484,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 15.02,
+              "discount": 10.01,
+              "total_due": 1055.55,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900484,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 15.01,
+              "discount": 10.01,
+              "total_due": 1055.55,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 171,
+            "legacy": {
+              "invoice_id": 900553,
+              "result": "OK",
+              "days_late": 46,
+              "late_fee": 17.54,
+              "discount": 0.0,
+              "total_due": 578.66,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900553,
+              "result": "OK",
+              "days_late": 46,
+              "late_fee": 17.54,
+              "discount": 0,
+              "total_due": 578.65,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 221,
+            "legacy": {
+              "invoice_id": 900603,
+              "result": "OK",
+              "days_late": 94,
+              "late_fee": 2.0,
+              "discount": 0.0,
+              "total_due": 3.01,
+              "action": "HOLD"
+            },
+            "new": {
+              "invoice_id": 900603,
+              "result": "OK",
+              "days_late": 94,
+              "late_fee": 2,
+              "discount": 0,
+              "total_due": 3.0,
+              "action": "HOLD"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 223,
+            "legacy": {
+              "invoice_id": 900605,
+              "result": "OK",
+              "days_late": 94,
+              "late_fee": 2.0,
+              "discount": 0.0,
+              "total_due": 4.68,
+              "action": "HOLD"
+            },
+            "new": {
+              "invoice_id": 900605,
+              "result": "OK",
+              "days_late": 94,
+              "late_fee": 2,
+              "discount": 0,
+              "total_due": 4.67,
+              "action": "HOLD"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 417,
+            "legacy": {
+              "invoice_id": 900799,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.51,
+              "discount": 0.0,
+              "total_due": 177.86,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900799,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.5,
+              "discount": 0,
+              "total_due": 177.85,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 427,
+            "legacy": {
+              "invoice_id": 900809,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.51,
+              "discount": 0.0,
+              "total_due": 177.86,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900809,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.5,
+              "discount": 0,
+              "total_due": 177.85,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 428,
+            "legacy": {
+              "invoice_id": 900810,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.51,
+              "discount": 0.0,
+              "total_due": 177.86,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900810,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.5,
+              "discount": 0,
+              "total_due": 177.85,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 429,
+            "legacy": {
+              "invoice_id": 900811,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.51,
+              "discount": 0.0,
+              "total_due": 177.86,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900811,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.5,
+              "discount": 0,
+              "total_due": 177.85,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 430,
+            "legacy": {
+              "invoice_id": 900812,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.51,
+              "discount": 0.0,
+              "total_due": 177.86,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900812,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.5,
+              "discount": 0,
+              "total_due": 177.85,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 431,
+            "legacy": {
+              "invoice_id": 900813,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.51,
+              "discount": 0.0,
+              "total_due": 177.86,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900813,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.5,
+              "discount": 0,
+              "total_due": 177.85,
+              "action": "NORMAL"
+            }
+          }
+        ],
+        "error": null
+      },
+      "code": "from datetime import datetime, date\n\ndef run(tables):\n    def parse_julian(d):\n        if d is None:\n            return None\n        try:\n            if isinstance(d, (datetime, date)):\n                dt = d if isinstance(d, datetime) else datetime.combine(d, datetime.min.time())\n            else:\n                s = str(d)\n                if len(s) == 10:\n                    dt = datetime.strptime(s, '%Y-%m-%d')\n                else:\n                    dt = datetime.fromisoformat(s.replace('Z', '+00:00'))\n            epoch = datetime(4713, 1, 1)\n            delta = dt - datetime(4713, 1, 1, 12, 0, 0)\n            return delta.days + (delta.seconds / 86400.0) + 1721424.5\n        except Exception:\n            return None\n\n    customers = tables.get('customers', [])\n    invoices = tables.get('invoices', [])\n    cust_map = {c['customer_id']: c for c in customers}\n\n    checked = []\n    for i in invoices:\n        c = cust_map.get(i.get('customer_id'))\n        tier = c.get('tier') if c and c.get('tier') is not None else 'STD'\n        tax_rate = c.get('tax_rate') if c and c.get('tax_rate') is not None else 0\n        credit_hold = c.get('credit_hold') if c and c.get('credit_hold') is not None else 'N'\n        \n        amount = i.get('amount')\n        issue_date = i.get('issue_date')\n        due_date = i.get('due_date')\n        paid_date = i.get('paid_date')\n        status = i.get('status')\n        customer_id = i.get('customer_id')\n\n        if customer_id is None or c is None:\n            res = 'REJECT_NO_CUSTOMER'\n        elif status == 'CANCELLED':\n            res = 'SKIP_CANCELLED'\n        elif amount is None or amount <= 0:\n            res = 'REJECT_AMOUNT'\n        elif parse_julian(issue_date) is None or parse_julian(due_date) is None:\n            res = 'REJECT_DATE'\n        elif paid_date is not None and parse_julian(paid_date) is None:\n            res = 'REJECT_DATE'\n        elif parse_julian(due_date) < parse_julian(issue_date):\n            res = 'REJECT_DATE'\n        else:\n            res = 'OK'\n\n        row = dict(i)\n        row['tier'] = tier\n        row['tax_rate'] = tax_rate\n        row['credit_hold'] = credit_hold\n        row['result'] = res\n        checked.append(row)\n\n    aged = []\n    for row in checked:\n        r = dict(row)\n        if r['result'] == 'OK':\n            p_date = r['paid_date'] if r['paid_date'] is not None else '2026-11-30'\n            j_paid = parse_julian(p_date)\n            j_due = parse_julian(r['due_date'])\n            days = max(0, int(j_paid - j_due))\n            r['days_late'] = days\n        else:\n            r['days_late'] = None\n        r['grace_days'] = 10 if r['tier'] == 'GOLD' else 5\n        aged.append(r)\n\n    busy_ids = set()\n    counts = {}\n    for row in aged:\n        if row['result'] == 'OK' and row['paid_date'] is None:\n            cid = row['customer_id']\n            counts[cid] = counts.get(cid, 0) + 1\n    for cid, cnt in counts.items():\n        if cnt >= 3:\n            busy_ids.add(cid)\n\n    priced = []\n    for a in aged:\n        r = dict(a)\n        res = r['result']\n        days = r['days_late']\n        grace = r['grace_days']\n        amount = r['amount']\n        paid_date = r['paid_date']\n        issue_date = r['issue_date']\n        \n        if res != 'OK' or days <= grace:\n            base_fee = 0\n        elif days <= 30:\n            base_fee = amount * 0.015\n        elif days <= 60:\n            base_fee = amount * 0.035\n        else:\n            base_fee = amount * 0.05\n        r['base_fee'] = base_fee\n\n        if res != 'OK':\n            discount = 0\n        elif paid_date is not None and parse_julian(paid_date) - parse_julian(issue_date) <= 10:\n            discount = amount * 0.02\n        elif amount >= 1000 and r['customer_id'] in busy_ids:\n            discount = amount * 0.01\n        else:\n            discount = 0\n        r['discount'] = discount\n        priced.append(r)\n\n    final = []\n    for p in priced:\n        r = dict(p)\n        bf = r['base_fee']\n        if bf == 0:\n            late_fee = 0\n        else:\n            val = bf * 0.5 if r['tier'] == 'GOLD' else bf\n            late_fee = min(250, max(2, val))\n        r['late_fee'] = late_fee\n        final.append(r)\n\n    output = []\n    for f in sorted(final, key=lambda x: x['invoice_id']):\n        res = f['result']\n        days = f['days_late']\n        lf = round(f['late_fee'], 2)\n        disc = round(f['discount'], 2)\n        \n        if res == 'OK':\n            total_due = round((f['amount'] - f['discount']) * (1 + f['tax_rate']) + f['late_fee'], 2)\n        else:\n            total_due = None\n\n        if res != 'OK':\n            action = 'REVIEW'\n        elif f['credit_hold'] == 'Y':\n            action = 'HOLD'\n        elif days is not None and days > 60 and f['amount'] >= 500 and f['paid_date'] is None:\n            action = 'COLLECTIONS'\n        else:\n            action = 'NORMAL'\n\n        output.append({\n            'invoice_id': f['invoice_id'],\n            'result': res,\n            'days_late': days,\n            'late_fee': lf,\n            'discount': disc,\n            'total_due': total_due,\n            'action': action\n        })\n\n    return output\n",
+      "seconds": 7.9
+    },
+    {
+      "run": 1,
+      "method": "verify+repair",
+      "passed": false,
+      "attempts": 3,
+      "tokens": 17450,
+      "cost_usd": 0.02022,
+      "detail": [
+        {
+          "attempt": 1,
+          "tokens_in": 1673,
+          "tokens_out": 2259,
+          "api_retries": 0,
+          "cost": 0.006149399999999999,
+          "seconds": 5.11,
+          "passed": false,
+          "note": "20 mismatches shown"
+        },
+        {
+          "attempt": 2,
+          "tokens_in": 4478,
+          "tokens_out": 2207,
+          "api_retries": 0,
+          "cost": 0.0068609,
+          "seconds": 5.65,
+          "passed": false,
+          "note": "20 mismatches shown"
+        },
+        {
+          "attempt": 3,
+          "tokens_in": 4489,
+          "tokens_out": 2344,
+          "api_retries": 0,
+          "cost": 0.0072067,
+          "seconds": 6.98,
+          "passed": false,
+          "note": "20 mismatches shown; final check with hidden rows failed"
+        }
+      ],
+      "check": {
+        "passed": false,
+        "rows": 5520,
+        "diffs": [
+          {
+            "set": "edge",
+            "row": 96,
+            "legacy": {
+              "invoice_id": 900478,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 3.77,
+              "discount": 0.0,
+              "total_due": 267.32,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900478,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 3.76,
+              "discount": 0.0,
+              "total_due": 267.32,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 97,
+            "legacy": {
+              "invoice_id": 900479,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 7.49,
+              "discount": 0.0,
+              "total_due": 531.44,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900479,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 7.48,
+              "discount": 0.0,
+              "total_due": 531.44,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 102,
+            "legacy": {
+              "invoice_id": 900484,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 15.02,
+              "discount": 10.01,
+              "total_due": 1055.55,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 900484,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 15.01,
+              "discount": 10.01,
+              "total_due": 1055.55,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 2713,
+            "legacy": {
+              "invoice_id": 903095,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 62.51,
+              "discount": 25.01,
+              "total_due": 3775.76,
+              "action": "COLLECTIONS"
+            },
+            "new": {
+              "invoice_id": 903095,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 62.51,
+              "discount": 25.01,
+              "total_due": 3775.75,
+              "action": "COLLECTIONS"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3022,
+            "legacy": {
+              "invoice_id": 903404,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.51,
+              "discount": 0.0,
+              "total_due": 171.18,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 903404,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.51,
+              "discount": 0.0,
+              "total_due": 171.17,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3083,
+            "legacy": {
+              "invoice_id": 903465,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 5076.02,
+              "action": "COLLECTIONS"
+            },
+            "new": {
+              "invoice_id": 903465,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 5076.01,
+              "action": "COLLECTIONS"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3143,
+            "legacy": {
+              "invoice_id": 903525,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 14978.0,
+              "action": "COLLECTIONS"
+            },
+            "new": {
+              "invoice_id": 903525,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 14977.99,
+              "action": "COLLECTIONS"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3193,
+            "legacy": {
+              "invoice_id": 903575,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 74389.88,
+              "action": "COLLECTIONS"
+            },
+            "new": {
+              "invoice_id": 903575,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 74389.87,
+              "action": "COLLECTIONS"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3213,
+            "legacy": {
+              "invoice_id": 903595,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 79340.87,
+              "action": "COLLECTIONS"
+            },
+            "new": {
+              "invoice_id": 903595,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 79340.86,
+              "action": "COLLECTIONS"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3343,
+            "legacy": {
+              "invoice_id": 903725,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 2480571.02,
+              "action": "COLLECTIONS"
+            },
+            "new": {
+              "invoice_id": 903725,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 2480571.01,
+              "action": "COLLECTIONS"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3382,
+            "legacy": {
+              "invoice_id": 903764,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.51,
+              "discount": 0.0,
+              "total_due": 171.18,
+              "action": "HOLD"
+            },
+            "new": {
+              "invoice_id": 903764,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.51,
+              "discount": 0.0,
+              "total_due": 171.17,
+              "action": "HOLD"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3443,
+            "legacy": {
+              "invoice_id": 903825,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 5076.02,
+              "action": "HOLD"
+            },
+            "new": {
+              "invoice_id": 903825,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 5076.01,
+              "action": "HOLD"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3503,
+            "legacy": {
+              "invoice_id": 903885,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 14978.0,
+              "action": "HOLD"
+            },
+            "new": {
+              "invoice_id": 903885,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 14977.99,
+              "action": "HOLD"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3553,
+            "legacy": {
+              "invoice_id": 903935,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 74389.88,
+              "action": "HOLD"
+            },
+            "new": {
+              "invoice_id": 903935,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 74389.87,
+              "action": "HOLD"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3573,
+            "legacy": {
+              "invoice_id": 903955,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 79340.87,
+              "action": "HOLD"
+            },
+            "new": {
+              "invoice_id": 903955,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 79340.86,
+              "action": "HOLD"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3703,
+            "legacy": {
+              "invoice_id": 904085,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 2480571.02,
+              "action": "HOLD"
+            },
+            "new": {
+              "invoice_id": 904085,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 2480571.01,
+              "action": "HOLD"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3742,
+            "legacy": {
+              "invoice_id": 904124,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.51,
+              "discount": 0.0,
+              "total_due": 171.18,
+              "action": "NORMAL"
+            },
+            "new": {
+              "invoice_id": 904124,
+              "result": "OK",
+              "days_late": 11,
+              "late_fee": 2.51,
+              "discount": 0.0,
+              "total_due": 171.17,
+              "action": "NORMAL"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3803,
+            "legacy": {
+              "invoice_id": 904185,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 5076.02,
+              "action": "COLLECTIONS"
+            },
+            "new": {
+              "invoice_id": 904185,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 5076.01,
+              "action": "COLLECTIONS"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3863,
+            "legacy": {
+              "invoice_id": 904245,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 14978.0,
+              "action": "COLLECTIONS"
+            },
+            "new": {
+              "invoice_id": 904245,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 14977.99,
+              "action": "COLLECTIONS"
+            }
+          },
+          {
+            "set": "edge",
+            "row": 3913,
+            "legacy": {
+              "invoice_id": 904295,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 74389.88,
+              "action": "COLLECTIONS"
+            },
+            "new": {
+              "invoice_id": 904295,
+              "result": "OK",
+              "days_late": 91,
+              "late_fee": 125.03,
+              "discount": 25.01,
+              "total_due": 74389.87,
+              "action": "COLLECTIONS"
+            }
+          }
+        ],
+        "error": null
+      },
+      "code": "def run(tables):\n    import datetime\n    from decimal import Decimal, ROUND_HALF_UP\n    def parse_julianday(val):\n        if val is None:\n            return None\n        try:\n            if isinstance(val, str):\n                dt = datetime.datetime.fromisoformat(val[:10])\n                base = datetime.datetime(4713, 1, 1, 12, 0, 0)\n                delta = dt - datetime.datetime(2000, 1, 1)\n                return 2451545.0 + delta.total_seconds() / 86400.0\n        except:\n            return None\n        return None\n    def round_half_up(val):\n        if val is None:\n            return None\n        d = Decimal(str(val))\n        return float(d.quantize(Decimal('0.01'), rounding=ROUND_HALF_UP))\n    customers = tables.get(\"customers\", [])\n    invoices = tables.get(\"invoices\", [])\n    cust_map = {c[\"customer_id\"]: c for c in customers}\n    checked = []\n    for i in invoices:\n        c = cust_map.get(i[\"customer_id\"])\n        tier = c[\"tier\"] if c and c[\"tier\"] is not None else 'STD'\n        tax_rate = c[\"tax_rate\"] if c and c[\"tax_rate\"] is not None else 0\n        credit_hold = c[\"credit_hold\"] if c and c[\"credit_hold\"] is not None else 'N'\n        issue_jd = parse_julianday(i[\"issue_date\"])\n        due_jd = parse_julianday(i[\"due_date\"])\n        paid_jd = parse_julianday(i[\"paid_date\"]) if i[\"paid_date\"] is not None else None\n        res = 'OK'\n        if not c or c.get(\"customer_id\") is None:\n            res = 'REJECT_NO_CUSTOMER'\n        elif i[\"status\"] == 'CANCELLED':\n            res = 'SKIP_CANCELLED'\n        elif i[\"amount\"] is None or i[\"amount\"] <= 0:\n            res = 'REJECT_AMOUNT'\n        elif issue_jd is None or due_jd is None:\n            res = 'REJECT_DATE'\n        elif i[\"paid_date\"] is not None and paid_jd is None:\n            res = 'REJECT_DATE'\n        elif due_jd < issue_jd:\n            res = 'REJECT_DATE'\n        row = dict(i)\n        row[\"tier\"] = tier\n        row[\"tax_rate\"] = tax_rate\n        row[\"credit_hold\"] = credit_hold\n        row[\"result\"] = res\n        checked.append(row)\n    aged = []\n    for r in checked:\n        days_late = None\n        if r[\"result\"] == 'OK':\n            eval_date_str = r[\"paid_date\"] if r[\"paid_date\"] is not None else '2026-11-30'\n            eval_jd = parse_julianday(eval_date_str)\n            due_jd = parse_julianday(r[\"due_date\"])\n            diff = int(eval_jd - due_jd)\n            days_late = max(0, diff)\n        grace_days = 10 if r[\"tier\"] == 'GOLD' else 5\n        new_r = dict(r)\n        new_r[\"days_late\"] = days_late\n        new_r[\"grace_days\"] = grace_days\n        aged.append(new_r)\n    busy_set = set()\n    cust_counts = {}\n    for r in aged:\n        if r[\"result\"] == 'OK' and r[\"paid_date\"] is None:\n            cid = r[\"customer_id\"]\n            cust_counts[cid] = cust_counts.get(cid, 0) + 1\n    for cid, cnt in cust_counts.items():\n        if cnt >= 3:\n            busy_set.add(cid)\n    priced = []\n    for a in aged:\n        base_fee = 0.0\n        if a[\"result\"] == 'OK' and a[\"days_late\"] > a[\"grace_days\"]:\n            dl = a[\"days_late\"]\n            amt = a[\"amount\"]\n            if dl <= 30:\n                base_fee = amt * 0.015\n            elif dl <= 60:\n                base_fee = amt * 0.035\n            else:\n                base_fee = amt * 0.05\n        discount = 0.0\n        if a[\"result\"] == 'OK':\n            if a[\"paid_date\"] is not None and parse_julianday(a[\"paid_date\"]) - parse_julianday(a[\"issue_date\"]) <= 10:\n                discount = a[\"amount\"] * 0.02\n            elif a[\"amount\"] >= 1000 and a[\"customer_id\"] in busy_set:\n                discount = a[\"amount\"] * 0.01\n        new_a = dict(a)\n        new_a[\"base_fee\"] = base_fee\n        new_a[\"discount\"] = discount\n        priced.append(new_a)\n    final = []\n    for p in priced:\n        bf = p[\"base_fee\"]\n        if bf == 0.0:\n            lf = 0.0\n        else:\n            fee = bf * 0.5 if p[\"tier\"] == 'GOLD' else bf\n            lf = min(250.0, max(2.0, fee))\n        new_p = dict(p)\n        new_p[\"late_fee\"] = lf\n        final.append(new_p)\n    out = []\n    for f in sorted(final, key=lambda x: x[\"invoice_id\"]):\n        res = f[\"result\"]\n        dl = f[\"days_late\"]\n        lf = round_half_up(f[\"late_fee\"])\n        disc = round_half_up(f[\"discount\"])\n        total_due = None\n        if res == 'OK':\n            tot = (f[\"amount\"] - f[\"discount\"]) * (1 + f[\"tax_rate\"]) + f[\"late_fee\"]\n            total_due = round_half_up(tot)\n        action = 'NORMAL'\n        if res != 'OK':\n            action = 'REVIEW'\n        elif f[\"credit_hold\"] == 'Y':\n            action = 'HOLD'\n        elif dl is not None and dl > 60 and f[\"amount\"] >= 500 and f[\"paid_date\"] is None:\n            action = 'COLLECTIONS'\n        out.append({\n            \"invoice_id\": f[\"invoice_id\"],\n            \"result\": res,\n            \"days_late\": dl,\n            \"late_fee\": lf,\n            \"discount\": disc,\n            \"total_due\": total_due,\n            \"action\": action\n        })\n    out.sort(key=lambda x: x[\"invoice_id\"])\n    return out",
+      "seconds": 18.5
+    }
+  ]
+}

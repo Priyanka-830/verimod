@@ -1,0 +1,5 @@
+customer_id,tier,tax_rate,credit_hold
+10,GOLD,0.18,N
+11,STD,0.05,N
+12,,0.0,Y
+13,STD,0.12,N

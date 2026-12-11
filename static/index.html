@@ -1,0 +1,68 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VeriMod</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--paper:#f6f9f8;--bar:#e4f1e8;--blue:#2346c4;--ok:#127a47;--bad:#b3261e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 'IBM Plex Sans',sans-serif}
+header{background:var(--ink);color:#fff;padding:28px 4vw}h1{margin:0;font-size:2.2rem;letter-spacing:-.02em}
+main{padding:24px 4vw;max-width:1500px;margin:auto}h2{font-size:1.15rem;margin:32px 0 10px}
+.row{display:flex;gap:16px;flex-wrap:wrap;align-items:center}.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+button{font:600 14px 'IBM Plex Sans';padding:9px 16px;border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:6px;cursor:pointer}
+button.main,button.on{background:var(--blue);color:#fff}button:disabled{opacity:.4;cursor:not-allowed}
+.code,textarea,table{font:12.5px/22px 'IBM Plex Mono',monospace}
+.code{background:#fff;border:1px solid #bdd3c5;overflow:auto;max-height:460px;padding:8px 0}
+.code div{white-space:pre;padding:0 12px;min-width:max-content}.code div:nth-child(6n+4),.code div:nth-child(6n+5),.code div:nth-child(6n+6){background:var(--bar)}
+.code div.hit{background:#ffe58a}.code i{display:inline-block;width:34px;color:#789;font-style:normal}
+textarea{width:100%;height:320px;padding:12px;border:1px solid #bdd3c5}
+#verdict{padding:16px 20px;border-left:10px solid;background:#fff;font-size:1.25rem;font-weight:700}
+.item{background:#fff;padding:10px 14px;margin:6px 0;border-radius:6px;display:flex;gap:12px;justify-content:space-between;align-items:center;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid #d5e3da;padding:4px 10px;text-align:left}
+#out{display:none}#msg{color:var(--bad);font-weight:600;white-space:pre-wrap}
+</style>
+<header><h1>VeriMod</h1>Translate legacy SQL with Gemini, then check what it actually does.</header>
+<main>
+<div class="row"><button id="load">Load sample</button><label>SQL file <input type="file" id="fsql" accept=".sql"></label>
+<label>CSV tables <input type="file" id="fcsv" accept=".csv" multiple></label><button class="main" id="go">Translate and check</button></div>
+<p id="msg" role="alert"></p><div class="code" id="preview">Load the sample or choose your files.</div>
+<div id="out">
+<h2></h2><div id="verdict"></div><p id="summary"></p>
+<div class="two"><section><h2>Legacy SQL</h2><div class="code" id="left"></div></section><section><h2>Proposed Python</h2><div class="code" id="right"></div></section></div>
+<h2>Source trace: accept or reject each block</h2><div id="trace"></div>
+<h2>Risks: tick each one after reviewing it</h2><div id="risks"></div>
+<h2>Output mismatches</h2><div style="overflow:auto" id="diffs"></div>
+<h2>Attempt history</h2><div style="overflow:auto" id="hist"></div>
+<h2>Edit code</h2><textarea id="edit" spellcheck="false" aria-label="Python code"></textarea>
+<div class="row"><button id="re">Check edited code</button><button class="main" id="ok">Approve and download</button><button id="no">Reject module</button><b id="state"></b></div>
+</div></main>
+<script>
+const $=id=>document.getElementById(id);let sql='',csv={},R=null,stale=false,rejected=false;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const code=(el,t)=>el.innerHTML=t.split('\n').map((l,i)=>`<div><i>${i+1}</i>${esc(l)||' '}</div>`).join('');
+const table=(rows,cols)=>rows.length?`<table><tr>${cols.map(c=>`<th>${c}</th>`).join('')}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(typeof r[c]=='object'?JSON.stringify(r[c]):r[c])}</td>`).join('')}</tr>`).join('')}</table>`:'None.';
+function reset(){R=null;$('out').style.display='none';$('msg').textContent='';code($('preview'),sql)}
+$('load').onclick=async()=>{({sql,csv}=await(await fetch('/api/sample')).json());reset()};
+$('fsql').onchange=async e=>{if(e.target.files[0]){sql=await e.target.files[0].text();reset()}};
+$('fcsv').onchange=async e=>{csv={};for(const f of e.target.files)csv[f.name.replace(/\.csv$/i,'')]=await f.text();reset()};
+async function post(url,body){const r=await fetch(url,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({detail:'Server error. Check the terminal.'}));if(!r.ok)throw Error(j.detail);return j}
+async function busy(btn,fn){btn.disabled=true;$('msg').textContent='Working…';try{await fn();$('msg').textContent=''}catch(e){$('msg').textContent=e.message}btn.disabled=false;gate()}
+function verdict(){const c=R.check,v=$('verdict');v.style.color=c.passed?'var(--ok)':'var(--bad)';
+v.textContent=c.passed?`Outputs match on ${c.rows} checked rows. Human review still required.`:'Not verified: '+(c.error||'outputs differ');
+$('diffs').innerHTML=table(c.diffs,['set','row','legacy','new'])}
+function gate(){if(!R)return;const all=[...document.querySelectorAll('[data-t]')].every(b=>b.classList.contains('on'))&&[...document.querySelectorAll('[data-r]')].every(b=>b.checked);
+$('ok').disabled=!(R.check.passed&&!stale&&!rejected&&all);
+$('state').textContent=rejected?'Rejected':stale?'Edited code is unchecked':''}
+function hl(el,a,b){[...el.children].forEach((d,i)=>d.classList.toggle('hit',i+1>=a&&i+1<=b))}
+$('go').onclick=e=>busy(e.target,async()=>{reset();$('msg').textContent='Running baseline, Gemini and checks…';R=await post('/api/run',{sql,csv});R.sql=sql;stale=rejected=false;
+$('out').style.display='block';$('summary').textContent=R.summary;code($('left'),R.sql);code($('right'),R.code);$('edit').value=R.code;verdict();
+$('trace').innerHTML=R.trace.map((t,i)=>`<div class="item" data-i="${i}"><span>Python ${t.py_start}–${t.py_end} from SQL ${t.sql_start}–${t.sql_end}: ${esc(t.rule)}</span><button data-t>Accept</button></div>`).join('');
+$('risks').innerHTML=R.risks.map(r=>`<label class="item"><span><b>${r.level}</b>, SQL ${r.sql_start}–${r.sql_end}: ${esc(r.note)}</span><input type="checkbox" data-r></label>`).join('')||'None flagged. This does not mean there are none.';
+$('hist').innerHTML=table(R.attempts,['attempt','passed','note','seconds','tokens_in','tokens_out','cost','api_retries'])});
+$('trace').onclick=e=>{const row=e.target.closest('[data-i]');if(!row)return;const t=R.trace[row.dataset.i];hl($('left'),t.sql_start,t.sql_end);hl($('right'),t.py_start,t.py_end);
+if(e.target.matches('button')){const on=e.target.classList.toggle('on');e.target.textContent=on?'Accepted':'Accept';gate()}};
+$('risks').onchange=gate;
+$('edit').oninput=()=>{stale=true;gate()};
+$('re').onclick=e=>busy(e.target,async()=>{const c=$('edit').value;R.check=await post('/api/verify',{code:c,sql:R.sql,tables:R.tables});
+if(c!==R.code){R.code=c;code($('right'),c);document.querySelectorAll('[data-t]').forEach(b=>{b.classList.remove('on');b.textContent='Accept'});$('summary').textContent='Code was edited: trace line numbers may be out of date.'}stale=false;rejected=false;verdict()});
+$('no').onclick=()=>{rejected=true;gate()};
+$('ok').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([`# Reviewed proposal, not certified equivalent. Model: ${R.model}. Rows checked: ${R.check.rows}. ${new Date().toISOString()}\n`+R.code]));a.download='modernized.py';a.click()};
+</script></html>
