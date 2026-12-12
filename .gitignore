@@ -2,3 +2,6 @@
 __pycache__/
 .env
 *.pptx
+
+reviews.jsonl
+ping.py

@@ -157,11 +157,12 @@ S, I = {"type": "string"}, {"type": "integer"}
 SCHEMA = obj(code=S, summary=S,
     trace={"type": "array", "items": obj(py_start=I, py_end=I, sql_start=I, sql_end=I, rule=S)},
     risks={"type": "array", "items": obj(sql_start=I, sql_end=I, level={"type": "string", "enum": ["high", "medium", "low"]}, note=S)})
-
 def ask(prompt, log):
     from google import genai
+    from google.genai import types
     if not os.getenv("GEMINI_API_KEY"): raise RuntimeError("GEMINI_API_KEY is not set")
-    client = genai.Client(http_options={"timeout": 120000})
+    client = genai.Client(http_options=types.HttpOptions(
+        timeout=120000, retry_options=types.HttpRetryOptions(attempts=1)))
     for i in range(3):
         try:
             r = client.models.generate_content(model=MODEL, contents=prompt,
@@ -174,7 +175,6 @@ def ask(prompt, log):
         except Exception as e:
             if i == 2: raise RuntimeError(f"Gemini call failed after 3 tries: {e}")
             time.sleep(2 ** i)
-
 def modernize(sql, tables, max_attempts=3):
     run_sql(sql, tables)  # reject bad input before spending tokens
     numbered = "\n".join(f"{i}: {l}" for i, l in enumerate(sql.splitlines(), 1))

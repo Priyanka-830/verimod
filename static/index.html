@@ -32,8 +32,8 @@ table{width:100%;border-collapse:collapse;background:#fff}td,th{border:1px solid
 <h2>Output mismatches</h2><div style="overflow:auto" id="diffs"></div>
 <h2>Attempt history</h2><div style="overflow:auto" id="hist"></div>
 <h2>Edit code</h2><textarea id="edit" spellcheck="false" aria-label="Python code"></textarea>
-<div class="row"><button id="re">Check edited code</button><button class="main" id="ok">Approve and download</button><button id="no">Reject module</button><b id="state"></b></div>
-</div></main>
+<div class="row"><input id="who" placeholder="Your name" aria-label="Reviewer name"><button id="re">Check edited code</button><button class="main" id="ok">Approve and download</button><button id="no">Reject module</button><b id="state"></b></div>
+</div><h2>Saved reviews</h2><div style="overflow:auto" id="log"></div></main>
 <script>
 const $=id=>document.getElementById(id);let sql='',csv={},R=null,stale=false,rejected=false;
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -50,7 +50,7 @@ v.textContent=c.passed?`Outputs match on ${c.rows} checked rows. Human review st
 $('diffs').innerHTML=table(c.diffs,['set','row','legacy','new'])}
 function gate(){if(!R)return;const all=[...document.querySelectorAll('[data-t]')].every(b=>b.classList.contains('on'))&&[...document.querySelectorAll('[data-r]')].every(b=>b.checked);
 $('ok').disabled=!(R.check.passed&&!stale&&!rejected&&all);
-$('state').textContent=rejected?'Rejected':stale?'Edited code is unchecked':''}
+$('state').textContent=stale?'Edited code is unchecked':rejected?'Rejected and saved':''}
 function hl(el,a,b){[...el.children].forEach((d,i)=>d.classList.toggle('hit',i+1>=a&&i+1<=b))}
 $('go').onclick=e=>busy(e.target,async()=>{reset();$('msg').textContent='Running baseline, Gemini and checks…';R=await post('/api/run',{sql,csv});R.sql=sql;stale=rejected=false;
 $('out').style.display='block';$('summary').textContent=R.summary;code($('left'),R.sql);code($('right'),R.code);$('edit').value=R.code;verdict();
@@ -58,11 +58,16 @@ $('trace').innerHTML=R.trace.map((t,i)=>`<div class="item" data-i="${i}"><span>P
 $('risks').innerHTML=R.risks.map(r=>`<label class="item"><span><b>${r.level}</b>, SQL ${r.sql_start}–${r.sql_end}: ${esc(r.note)}</span><input type="checkbox" data-r></label>`).join('')||'None flagged. This does not mean there are none.';
 $('hist').innerHTML=table(R.attempts,['attempt','passed','note','seconds','tokens_in','tokens_out','cost','api_retries'])});
 $('trace').onclick=e=>{const row=e.target.closest('[data-i]');if(!row)return;const t=R.trace[row.dataset.i];hl($('left'),t.sql_start,t.sql_end);hl($('right'),t.py_start,t.py_end);
-if(e.target.matches('button')){const on=e.target.classList.toggle('on');e.target.textContent=on?'Accepted':'Accept';gate()}};
-$('risks').onchange=gate;
+if(e.target.matches('button')){const on=e.target.classList.toggle('on');e.target.dataset.at=on?new Date().toISOString():'';e.target.textContent=on?'Accepted':'Accept';gate()}};
+$('risks').onchange=e=>{e.target.dataset.at=e.target.checked?new Date().toISOString():'';gate()};
 $('edit').oninput=()=>{stale=true;gate()};
 $('re').onclick=e=>busy(e.target,async()=>{const c=$('edit').value;R.check=await post('/api/verify',{code:c,sql:R.sql,tables:R.tables});
-if(c!==R.code){R.code=c;code($('right'),c);document.querySelectorAll('[data-t]').forEach(b=>{b.classList.remove('on');b.textContent='Accept'});$('summary').textContent='Code was edited: trace line numbers may be out of date.'}stale=false;rejected=false;verdict()});
-$('no').onclick=()=>{rejected=true;gate()};
-$('ok').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([`# Reviewed proposal, not certified equivalent. Model: ${R.model}. Rows checked: ${R.check.rows}. ${new Date().toISOString()}\n`+R.code]));a.download='modernized.py';a.click()};
+if(c!==R.code){R.code=c;R.edited=true;code($('right'),c);document.querySelectorAll('[data-t]').forEach(b=>{b.classList.remove('on');b.textContent='Accept'});$('summary').textContent='Code was edited: trace line numbers may be out of date.'}stale=false;rejected=false;verdict()});
+const marks=(sel,list,key,get)=>[...document.querySelectorAll(sel)].map((el,i)=>({...list[i],[key]:get(el),at:el.dataset.at||null}));
+const save=decision=>post('/api/review',{reviewer:$('who').value,decision,code:R.code,sql:R.sql,tables:R.tables,model:R.model,edited:!!R.edited,
+blocks:marks('[data-t]',R.trace,'accepted',b=>b.classList.contains('on')),risks:marks('[data-r]',R.risks,'reviewed',b=>b.checked)});
+async function history(){const rows=await(await fetch('/api/reviews')).json();$('log').innerHTML=table(rows,['at','reviewer','decision','code_version','passed','rows','edited_by_human'])}
+history();
+$('no').onclick=e=>busy(e.target,async()=>{await save('rejected');rejected=true;await history()});
+$('ok').onclick=e=>busy(e.target,async()=>{const rec=await save('approved');await history();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([`# Reviewed proposal, not certified equivalent. Model: ${R.model}. Rows checked: ${rec.rows}. Reviewer: ${rec.reviewer.replace(/\s+/g,' ')}. Version: ${rec.code_version}. ${rec.at}\n`+R.code]));a.download='modernized.py';a.click()});
 </script></html>
